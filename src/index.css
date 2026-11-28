@@ -286,6 +286,20 @@ html.intro [data-build]:not(.built) { visibility: hidden; }
 .play-out { background: var(--ink); color: var(--paper); padding: 22px 28px; font: 400 14px/1.7 var(--monof); min-height: 440px; display: flex; flex-direction: column; }
 .play-out .trace-lines { justify-content: flex-start; }
 .play-empty { opacity: 0.45; padding: 14px 0; }
+.keybox { border: 1.5px dashed var(--ink); border-radius: 16px; padding: 12px; background: rgba(255, 255, 255, 0.28); transition: background 0.3s, border-color 0.3s; }
+.keybox.on { border-style: solid; background: var(--acid); }
+.key-row { display: flex; align-items: center; gap: 8px; }
+.key-input { flex: 1; min-width: 0; border: 0; background: transparent; font: 400 12px/1 var(--monof); padding: 8px 4px; color: var(--ink); outline: none; }
+.key-input::placeholder { color: rgba(15, 15, 13, 0.45); }
+.key-save { border: 1.5px solid var(--ink); border-radius: 99px; padding: 7px 14px; font: 700 12px/1 var(--display); text-transform: uppercase; letter-spacing: 0.04em; }
+.key-save:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.key-save:disabled { opacity: 0.35; cursor: not-allowed; }
+.key-clear { margin-left: auto; border-bottom: 1px solid currentColor; font: 500 11px/1 var(--monof); text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; }
+.key-clear:hover { opacity: 1; }
+.key-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.25); flex: none; }
+.key-state { font: 700 12px/1 var(--display); letter-spacing: -0.01em; }
+.key-note { margin: 8px 2px 0; font-size: 11px; line-height: 1.45; opacity: 0.72; }
+.key-note a { border-bottom: 1px solid currentColor; }
 
 .grave-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin: clamp(70px, 9vw, 130px) 0 44px; flex-wrap: wrap; }
 .grave-head p { margin: 0; max-width: 24em; opacity: 0.75; font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.1; }

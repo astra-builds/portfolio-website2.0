@@ -1,13 +1,34 @@
 import { useState } from "react";
 import { GRAVE, SCENARIOS } from "../data";
+import { GROQ_KEYS_URL, GROQ_MODEL, clearGroqKey, getGroqKey, setGroqKey } from "../agents/groq";
 import { MaskTitle, Reveal } from "./Reveal";
 import { TraceLines, useRunner } from "./Trace";
 
 export function Lab() {
   const [sid, setSid] = useState(SCENARIOS[0].id);
   const [chaos, setChaos] = useState(true);
-  const { lines, running, stats, run, cancel } = useRunner();
+  const [hasKey, setHasKey] = useState(() => Boolean(getGroqKey()));
+  const [keyInput, setKeyInput] = useState("");
+  const { lines, running, stats, run, runLive, cancel } = useRunner();
   const sc = SCENARIOS.find((s) => s.id === sid)!;
+
+  const saveKey = () => {
+    const key = keyInput.trim();
+    if (!key) return;
+    setGroqKey(key);
+    setKeyInput("");
+    setHasKey(true);
+  };
+
+  const forgetKey = () => {
+    clearGroqKey();
+    setHasKey(false);
+  };
+
+  const start = () => {
+    if (hasKey) runLive(sc.goal, chaos);
+    else run(sc, chaos);
+  };
 
   return (
     <section id="lab" className="section wrap">
@@ -17,7 +38,8 @@ export function Lab() {
           <MaskTitle lines={["Poke", { em: "the agent" }]} />
         </div>
         <p className="sec-note" data-inspect>
-          A tiny simulated agent. Pick a goal, sabotage a tool if you're feeling mean, and watch how it plans, fails, and recovers.
+          A tiny agent with a real model behind it. Add a Groq key to run it live, pick a goal, sabotage a tool if
+          you're feeling mean, and watch how it plans, fails, and recovers.
         </p>
       </div>
 
@@ -37,8 +59,50 @@ export function Lab() {
               <span className="knob" />
               <span>Break a tool on purpose</span>
             </button>
-            <button className="run" onClick={() => run(sc, chaos)} disabled={running}>
-              {running ? "agent is thinking…" : lines.length ? "Run it again ↻" : "Run the agent ▸"}
+
+            <div className="mono play-lbl">3 — connect a model</div>
+            <div className={`keybox ${hasKey ? "on" : ""}`}>
+              {hasKey ? (
+                <>
+                  <div className="key-row">
+                    <span className="key-dot" aria-hidden />
+                    <span className="key-state">Groq · {GROQ_MODEL}</span>
+                    <button className="key-clear" onClick={forgetKey}>forget</button>
+                  </div>
+                  <p className="key-note">Live mode on. Your key stays in this browser and calls Groq directly.</p>
+                </>
+              ) : (
+                <>
+                  <div className="key-row">
+                    <input
+                      className="key-input"
+                      type="password"
+                      placeholder="gsk_… paste a Groq API key"
+                      value={keyInput}
+                      onChange={(e) => setKeyInput(e.target.value)}
+                      onKeyDown={(e) => e.key === "Enter" && saveKey()}
+                      autoComplete="off"
+                      spellCheck={false}
+                      aria-label="Groq API key"
+                    />
+                    <button className="key-save" onClick={saveKey} disabled={!keyInput.trim()}>use</button>
+                  </div>
+                  <p className="key-note">
+                    Free key from <a href={GROQ_KEYS_URL} target="_blank" rel="noreferrer">console.groq.com/keys</a>.
+                    Stored only in your browser — no key ships with this site.
+                  </p>
+                </>
+              )}
+            </div>
+
+            <button className="run" onClick={start} disabled={running}>
+              {running
+                ? "agent is thinking…"
+                : lines.length
+                  ? "Run it again ↻"
+                  : hasKey
+                    ? "Run the live agent ▸"
+                    : "Run the demo agent ▸"}
             </button>
             <div className="meters mono">
               <div>
@@ -48,7 +112,7 @@ export function Lab() {
                 <b>{stats.tokens.toLocaleString()}</b>tokens
               </div>
               <div>
-                <b>${stats.cost.toFixed(3)}</b>cost
+                <b>${stats.cost > 0 && stats.cost < 0.01 ? stats.cost.toFixed(4) : stats.cost.toFixed(3)}</b>cost
               </div>
             </div>
           </div>
@@ -57,12 +121,16 @@ export function Lab() {
               <span>
                 <i className={`dot-live ${running ? "" : "idle"}`} /> sandbox / {sc.id}
               </span>
-              <span>{running ? "running" : lines.length ? "finished" : "idle"}</span>
+              <span>{running ? (hasKey ? "live · groq" : "running") : lines.length ? "finished" : "idle"}</span>
             </div>
             <div className="trace-goal">
               <span style={{ opacity: 0.5 }}>goal</span> “{sc.goal}”
             </div>
-            {lines.length === 0 && <div className="play-empty mono">▸ press run — nothing happens until you do.</div>}
+            {lines.length === 0 && (
+              <div className="play-empty mono">
+                ▸ {hasKey ? "press run — the real model plans, calls tools and recovers." : "press run for the offline demo, or add a Groq key for a live run."}
+              </div>
+            )}
             <TraceLines lines={lines} max={10} />
           </div>
         </div>
