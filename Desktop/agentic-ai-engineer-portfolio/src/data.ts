@@ -232,13 +232,26 @@ export const COMMITS = [
     ],
   },
   {
-    hash: "uiu-ds",
-    ref: "education",
-    msg: "B.Sc. Data Science",
-    where: "United International University",
-    when: "Aug 2025 — Dec 2029",
+    hash: "saintlouis",
+    ref: "internship",
+    msg: "Data Visualization Associate Intern",
+    where: "Saint Louis University",
+    when: "Jul 2025 — Sep 2025",
     lane: 0,
-    points: ["Studying data science while building practical AI, automation, and evaluation projects."],
+    points: [
+      "Led analysis work, built an interactive dashboard, and surfaced trends across applicants, campaigns, and cohorts.",
+    ],
+  },
+];
+
+export const EDUCATION = [
+  {
+    degree: "B.Sc. in Data Science",
+    institution: "United International University",
+    when: "Aug 2025 — Dec 2029",
+    cgpa: "4.00",
+    trimesters: "4 completed",
+    details: "Studying data science while building practical AI, automation, and evaluation projects.",
   },
 ];
 

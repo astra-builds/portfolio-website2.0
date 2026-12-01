@@ -1,4 +1,5 @@
 import { COMMITS } from "../data";
+import { EDUCATION } from "../data";
 import { MaskTitle, Reveal } from "./Reveal";
 
 function Graph({ lane, first, last }: { lane: number; first: boolean; last: boolean }) {
@@ -33,6 +34,8 @@ export function Path() {
           A compact record of the roles, research, internships, and education shaping my work.
         </p>
       </div>
+
+      {/* Commit history (experience) */}
       <div className="commits">
         {COMMITS.map((c, i) => (
           <Reveal key={c.hash} delay={60}>
@@ -56,6 +59,29 @@ export function Path() {
           </Reveal>
         ))}
       </div>
+
+      {/* Education timeline */}
+      {EDUCATION.map((edu, i) => (
+        <Reveal key={edu.degree} delay={100}>
+          <div className="commit side" style={{ top: `${10 + i * 150}px` }}>
+            <Graph lane={1} first={i === 0} last={i === EDUCATION.length - 1} />
+            <div className="commit-body" data-inspect>
+              <div className="commit-top mono">
+                <span className="hash">{edu.degree}</span>
+                <span className="ref">{edu.institution}</span>
+                <span className="when">{edu.when}</span>
+              </div>
+              <h3>{edu.degree}</h3>
+              <div className="where">@ {edu.institution}</div>
+              <ul>
+                <li>CGPA: {edu.cgpa}</li>
+                <li>Trimesters: {edu.trimesters}</li>
+                <li>{edu.details}</li>
+              </ul>
+            </div>
+          </div>
+        </Reveal>
+      ))}
     </section>
   );
 }
