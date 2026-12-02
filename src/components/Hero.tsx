@@ -1,7 +1,7 @@
 import { Letters } from "./Letters";
 import { Orb } from "./Orb";
 import { HeroTrace } from "./Trace";
-import { ProjectArt } from "./ProjectArt";
+import { FlowGlyph } from "./SystemDiagram";
 import { HERO_LOOP, PROJECTS, STACK } from "../data";
 import { useClock } from "../hooks";
 
@@ -60,16 +60,16 @@ export function Hero({ onOpenProject }: { onOpenProject: (i: number) => void }) 
           </div>
           <div className="stats" data-build="stats" data-inspect>
             <div>
-              <b>Python</b>
-              <span>primary language</span>
+              <b>4.00</b>
+              <span>CGPA, B.Sc. Data Science</span>
             </div>
             <div>
-              <b>LLM apps</b>
-              <span>agentic systems &amp; automation</span>
+              <b>20k+</b>
+              <span>human evals in a co-authored benchmark</span>
             </div>
             <div>
-              <b>AI evals</b>
-              <span>research and developer tooling</span>
+              <b>Top 4.5%</b>
+              <span>AWS AI Practitioner Challenge</span>
             </div>
           </div>
         </div>
@@ -82,7 +82,7 @@ export function Hero({ onOpenProject }: { onOpenProject: (i: number) => void }) 
         {PROJECTS.slice(0, 4).map((p, i) => (
           <a key={p.id} href="#work" className="pcard" data-build={`card-${i}`} data-fx="none" onClick={() => onOpenProject(i)} style={{ ["--pc" as string]: p.color }}>
             <div className="pcard-art">
-              <ProjectArt p={p} />
+              <FlowGlyph project={p} />
             </div>
             <div className="pcard-txt">
               <span className="mono">

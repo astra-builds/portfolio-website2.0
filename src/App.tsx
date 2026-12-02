@@ -3,8 +3,11 @@ import { Engine, type AgentDef } from "./agents/engine";
 import { PLAN } from "./agents/plan";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { Work } from "./components/Work";
-import { Roster } from "./components/Roster";
+import { Work, type SwarmTarget } from "./components/Work";
+import { Toolbelt } from "./components/Toolbelt";
+import { Research } from "./components/Research";
+import { Awards } from "./components/Awards";
+import { Education } from "./components/Education";
 import { Lab } from "./components/Lab";
 import { Path } from "./components/Path";
 import { Manifesto } from "./components/Manifesto";
@@ -67,6 +70,9 @@ export default function App() {
   }, []);
 
   const openProject = useCallback((i: number) => setOpen(i), []);
+  const runSwarm = useCallback((targets: SwarmTarget[]) => {
+    engine.current?.swarm(targets);
+  }, []);
   const pct = Math.min(100, Math.round((prog.done / prog.total) * 100));
 
   return (
@@ -75,10 +81,13 @@ export default function App() {
       <Nav agentsOn={agentsOn} onToggle={toggle} />
       <main>
         <Hero onOpenProject={openProject} />
-        <Work open={open} setOpen={setOpen} />
-        <Roster />
-        <Lab />
+        <Work open={open} setOpen={setOpen} onRun={runSwarm} />
+        <Toolbelt onOpenProject={openProject} />
+        <Lab onSwarm={runSwarm} />
+        <Research />
         <Path />
+        <Awards />
+        <Education />
         <Manifesto />
       </main>
       <Contact onGather={(el) => engine.current?.gather(el)} built={built} />

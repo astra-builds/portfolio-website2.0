@@ -1,8 +1,10 @@
 const LINKS = [
   ["Work", "#work"],
-  ["Agents", "#agents"],
+  ["Skills", "#skills"],
   ["Lab", "#lab"],
+  ["Research", "#research"],
   ["Path", "#path"],
+  ["Education", "#education"],
 ];
 
 export function Nav({ agentsOn, onToggle }: { agentsOn: boolean; onToggle: () => void }) {

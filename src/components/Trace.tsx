@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Scenario, Step } from "../data";
-import { getGroqKey, streamAgentTrace } from "../agents/groq";
 
 const GLYPH: Record<Step["k"], string> = { plan: "◇", tool: "▸", think: "…", err: "", retry: "", ok: "✓" };
 
@@ -27,10 +26,8 @@ export function useRunner() {
   const [stats, setStats] = useState({ ms: 0, cost: 0, tokens: 0 });
   const token = useRef(0);
   const uid = useRef(0);
-  const ctrl = useRef<AbortController | null>(null);
 
   const run = useCallback(async (sc: Scenario, chaos: boolean) => {
-    ctrl.current?.abort();
     const my = ++token.current;
     setLines([]);
     setStats({ ms: 0, cost: 0, tokens: 0 });
@@ -51,58 +48,12 @@ export function useRunner() {
     setRunning(false);
   }, []);
 
-  /** Real run against Groq. Returns false if no key is stored. */
-  const runLive = useCallback(async (goal: string, chaos: boolean) => {
-    const key = getGroqKey();
-    if (!key) return false;
-    ctrl.current?.abort();
-    const ac = new AbortController();
-    ctrl.current = ac;
-    const my = ++token.current;
-    setLines([]);
-    setStats({ ms: 0, cost: 0, tokens: 0 });
-    setRunning(true);
-    const t0 = performance.now();
-    let chars = 0;
-    let sawOk = false;
-    const push = (step: Step, tokens: number, cost: number) => {
-      setLines((p) => [...p, { id: ++uid.current, step }]);
-      setStats({ ms: performance.now() - t0, tokens, cost });
-    };
-    try {
-      const res = await streamAgentTrace({
-        key,
-        goal,
-        chaos,
-        signal: ac.signal,
-        onStep: (k, t) => {
-          if (token.current !== my) return;
-          if (k === "ok") sawOk = true;
-          chars += t.length;
-          const est = 60 + Math.round(chars / 4);
-          push({ k, t, ms: 0 }, est, est * 0.0000007);
-        },
-      });
-      if (token.current !== my) return true;
-      setStats({ ms: performance.now() - t0, tokens: res.tokens, cost: res.cost });
-      if (!sawOk) push({ k: "ok", t: "run complete", ms: 0 }, res.tokens, res.cost);
-      setRunning(false);
-    } catch (err) {
-      if (ac.signal.aborted || token.current !== my) return true;
-      const msg = err instanceof Error ? err.message : "unknown error";
-      push({ k: "err", t: `✗ ${msg}`, ms: 0 }, 0, 0);
-      setRunning(false);
-    }
-    return true;
-  }, []);
-
   const cancel = useCallback(() => {
     token.current++;
-    ctrl.current?.abort();
     setRunning(false);
   }, []);
 
-  return { lines, running, stats, run, runLive, cancel, setLines };
+  return { lines, running, stats, run, cancel, setLines };
 }
 
 /** The always-on little trace in the hero. */

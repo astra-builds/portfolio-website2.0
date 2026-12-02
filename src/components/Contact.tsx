@@ -5,7 +5,7 @@ export function Contact({ onGather, built }: { onGather: (el: HTMLElement | null
   const mail = useRef<HTMLAnchorElement>(null);
   const [copied, setCopied] = useState(false);
   const time = useClock("Asia/Dhaka");
-  const email = "mintora1.1.1@gmail.com";
+  const email = "kamrul.hasan82747@gmail.com";
 
   const copy = () => {
     navigator.clipboard?.writeText(email).catch(() => {});
@@ -16,7 +16,7 @@ export function Contact({ onGather, built }: { onGather: (el: HTMLElement | null
   return (
     <section id="contact" className="contact">
       <div className="wrap">
-        <div className="sec-label mono" data-inspect>(06) Contact</div>
+        <div className="sec-label mono" data-inspect>(09) Contact</div>
         <h2 className="contact-title" data-inspect>
           Let's put some <em>agents</em> to work.
         </h2>
@@ -44,7 +44,7 @@ export function Contact({ onGather, built }: { onGather: (el: HTMLElement | null
             ))}
           </div>
           <div className="mono contact-note">
-            Interested in: agentic AI · LLM applications · automation · AI evaluation · data visualization
+            Open to: agentic AI · LLM evaluation · LLM applications · automation · research collaborations
           </div>
         </div>
         <footer className="foot mono">

@@ -302,6 +302,49 @@ export class Engine {
     Object.values(this.cursors).forEach((c) => c.interrupt());
   }
 
+  private swarmId = 0;
+  swarming = false;
+
+  /**
+   * Call the cursors back to work on a set of targets (e.g. the nodes of a project
+   * diagram): one agent per target, arriving `stepMs` apart, wearing the target's label.
+   * Afterwards they fade out again. A newer call cancels an older one.
+   */
+  async swarm(targets: { el: HTMLElement; label: string }[], stepMs = 700) {
+    if (this.dead || !this.ambientOn || !targets.length) return;
+    const id = ++this.swarmId;
+    const live = () => !this.dead && this.swarmId === id;
+    this.swarming = true;
+    const { w: vw, h: vh } = this.vp();
+    const crew = targets.slice(0, AGENTS.length).map((t, i) => ({ ...t, cur: this.cursors[AGENTS[i].id] }));
+    Object.values(this.cursors).forEach((c) => c.interrupt());
+    await Promise.all(
+      crew.map(async ({ el, label, cur }, i) => {
+        if (cur.el.classList.contains("absorbing") || !cur.el.classList.contains("visible")) {
+          cur.set(rand(vw * 0.1, vw * 0.9), vh + 60);
+        }
+        cur.el.classList.remove("absorbing");
+        cur.el.classList.add("visible");
+        await this.sleep(i * stepMs);
+        if (!live()) return;
+        const r = el.getBoundingClientRect();
+        await cur.moveTo(r.left + r.width * 0.72, r.top + r.height * 0.7, Math.max(380, stepMs * 0.75), ease.outExpo);
+        if (!live()) return;
+        cur.setLabel(label);
+        cur.el.classList.add("down");
+        await this.sleep(90);
+        cur.el.classList.remove("down");
+      })
+    );
+    await this.sleep(1600);
+    if (!live()) return;
+    crew.forEach(({ cur }) => {
+      cur.el.classList.add("absorbing");
+      cur.setLabel();
+    });
+    this.swarming = false;
+  }
+
   private async ambient() {
     // gather to the middle first, then disperse to their own life
     await this.sleep(this.skipped ? 0 : 600);
@@ -314,7 +357,7 @@ export class Engine {
     let travelled = 0;
     const lap = Math.PI * 2;
     while (!this.dead && travelled < lap) {
-      if (!this.ambientOn) {
+      if (!this.ambientOn || this.swarming) {
         await new Promise((r) => setTimeout(r, 400));
         continue;
       }
@@ -352,7 +395,7 @@ export class Engine {
       await new Promise((r) => setTimeout(r, 100));
     }
     if (this.dead) return;
-    while ((!this.ambientOn || this.gatherEl) && !this.dead) await new Promise((r) => setTimeout(r, 300));
+    while ((!this.ambientOn || this.gatherEl || this.swarming) && !this.dead) await new Promise((r) => setTimeout(r, 300));
     if (this.dead) return;
     const orb = document.querySelector<HTMLElement>('[data-build="orb"]');
     if (!orb) return;

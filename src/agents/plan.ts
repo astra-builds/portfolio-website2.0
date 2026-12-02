@@ -16,9 +16,11 @@ export const PLAN: Plan = {
       { kind: "build", id: "nav", mode: "drag", fx: "dropY", log: "mounted <Nav/>" },
       { kind: "build", id: "nav-logo", mode: "click", fx: "pop", log: "stamped the logo" },
       { kind: "build", id: "nav-l0", mode: "click", fx: "pop", log: "wired /work" },
-      { kind: "build", id: "nav-l1", mode: "click", fx: "pop", log: "wired /agents" },
+      { kind: "build", id: "nav-l1", mode: "click", fx: "pop", log: "wired /skills" },
       { kind: "build", id: "nav-l2", mode: "click", fx: "pop", log: "wired /lab" },
-      { kind: "build", id: "nav-l3", mode: "click", fx: "pop", log: "wired /path" },
+      { kind: "build", id: "nav-l3", mode: "click", fx: "pop", log: "wired /research" },
+      { kind: "build", id: "nav-l4", mode: "click", fx: "pop", log: "wired /path" },
+      { kind: "build", id: "nav-l5", mode: "click", fx: "pop", log: "wired /education" },
       { kind: "build", id: "nav-toggle", mode: "click", fx: "pop", log: "added the agents switch" },
       { kind: "build", id: "nav-cta", mode: "click", fx: "pop", log: "shipped the CTA" },
     ],
@@ -49,9 +51,9 @@ export const PLAN: Plan = {
   gallery: {
     delay: 520,
     tasks: [
-      { kind: "build", id: "card-0", mode: "carry", log: "hung MONOLITH" },
-      { kind: "build", id: "card-1", mode: "carry", log: "hung Jhutlink" },
-      { kind: "build", id: "card-2", mode: "carry", log: "hung GrandJury" },
+      { kind: "build", id: "card-0", mode: "carry", log: "hung Inquest" },
+      { kind: "build", id: "card-1", mode: "carry", log: "hung MONOLITH" },
+      { kind: "build", id: "card-2", mode: "carry", log: "hung Jhutlink" },
     ],
   },
   ticker: {
@@ -59,7 +61,7 @@ export const PLAN: Plan = {
     tasks: [
       { kind: "build", id: "marquee", mode: "drag", fx: "wipe", log: "rolled out the ticker" },
       { kind: "build", id: "clock", mode: "click", fx: "pop", log: "synced Dhaka time" },
-      { kind: "build", id: "card-3", mode: "carry", log: "hung AI Research Crew" },
+      { kind: "build", id: "card-3", mode: "carry", log: "hung GrandJury" },
     ],
   },
 };

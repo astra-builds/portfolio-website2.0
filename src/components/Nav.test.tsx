@@ -7,7 +7,9 @@ describe("Nav", () => {
     render(<Nav agentsOn={true} onToggle={() => {}} />);
     expect(screen.getByText("ujjal")).toBeInTheDocument();
     expect(screen.getByText("Work")).toBeInTheDocument();
-    expect(screen.getByText("Agents")).toBeInTheDocument();
+    expect(screen.getByText("Skills")).toBeInTheDocument();
+    expect(screen.getByText("Research")).toBeInTheDocument();
+    expect(screen.getByText("Education")).toBeInTheDocument();
     expect(screen.getByText("Lab")).toBeInTheDocument();
     expect(screen.getByText("Path")).toBeInTheDocument();
   });

@@ -39,7 +39,7 @@ export function Manifesto() {
   return (
     <section id="philosophy" className="manifesto">
       <div className="wrap">
-        <div className="sec-label mono" data-inspect>(05) Philosophy</div>
+        <div className="sec-label mono" data-inspect>(08) Philosophy</div>
         <p className="manifesto-text" ref={ref} data-inspect>
           {words.map((w, i) => (
             <span key={i} className={`fw ${["organisation", "tune", "people.", "agent"].includes(w) ? "hl" : ""}`}>
